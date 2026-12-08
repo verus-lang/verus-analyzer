@@ -267,7 +267,7 @@ export async function warnIfVerusToolchainMissing(info: VerusVersionInfo): Promi
 function parseVerusVersionInfo(output: string): VerusVersionInfo {
     return {
         version: /^\s*Version:\s*(\S.*?)\s*$/m.exec(output)?.[1],
-        toolchain: /^\s*Toolchain:\s*(\S.*?)\s*$/m.exec(output)?.[1],
+        toolchain: /^\s*Toolchain:\s*(\S+)/m.exec(output)?.[1],
     };
 }
 
